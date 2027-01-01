@@ -309,7 +309,7 @@ def cards():
     card("home-designer", "AI Home Designer", "Planned design recommendations that understand the room, shown in 3D.",
          "AI, spatial intelligence, 3D visualization", paper, LAV, art_home)
 
-    card("forecasting", "Spare-Part Forecasting", "Predicts demand that comes in bursts, then turns it into safety stock and reorder points.",
+    card("forecasting", "Spare-Part Forecasting", "Predicts bursty demand on synthetic factory data, then plans safety stock and reorder points.",
          "Python, XGBoost, scikit-learn, pandas", "38.75% lower MAE than naive", CYAN, art_forecast, "Open repository")
     card("semantic-cache", "LLM Semantic Cache", "Answers repeated questions without calling the model twice, and refuses lookalikes.",
          "Cloudflare Workers, KV, Vectorize", "0 false hits in 10 lookalikes", CYAN, art_cache, "Open repository")
