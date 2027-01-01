@@ -4,10 +4,16 @@
 | --- | --- | --- |
 | Text, links, case files | `README.md` | commit |
 | A card, the hero or another designed panel | `scripts/build_static.py` | `python3 scripts/build_static.py`, commit `assets/` |
+| Which repositories the dashboard may name | `SHOWN` in `scripts/build_live.py` | commit, the workflow redraws |
 | The focus line, or what "active" means | `FOCUS` and `ACTIVE_DAYS` in `scripts/build_live.py` | commit, the workflow redraws |
 | When a planned project gets a repository | its `card(...)` in `scripts/build_static.py`, and a link in `README.md` | rebuild, commit |
 
 Python 3.9 or newer is enough. There is nothing to install.
+
+## What belongs here
+
+Personal, public work only. Nothing from an employer, a client or a private repository. The dashboard
+names only the repositories listed in `SHOWN`, so a new repository never appears by accident.
 
 ## How it works
 

@@ -45,6 +45,11 @@ class Live(unittest.TestCase):
         self.assertEqual(build_live.status(self.d), "QUIET")
         self.draw()
 
+    def test_unlisted_repository_is_refused(self):
+        self.d["commits"][0]["repo"] = "some-other-repo"
+        with self.assertRaises(AssertionError):
+            build_live.check(self.d)
+
     def test_bad_data_is_refused(self):
         self.d["total"] += 1
         with self.assertRaises(AssertionError):

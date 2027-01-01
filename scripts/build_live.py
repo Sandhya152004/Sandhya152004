@@ -18,6 +18,10 @@ from svgkit import CYAN, DIM, LAV, LINE, PANEL, PINK, Svg, fit, width
 
 USER = "Sandhya152004"
 FOCUS = "AI/ML engineering"  # the one hand-written value: edit it when the focus changes
+SHOWN = {  # only these personal, public repositories may be named on the dashboard
+    "LLM-Semantic_Cache", "task-agent-api", "CampusHire", "manufacturing-demand-forecasting", "Smart-MCQ-Solver-App",
+    "Music-Genre-Classificattion", "customer-purchase-prediction", "opencv-yolo-object-detection", "Hospital-management-system",
+}
 ACTIVE_DAYS = 30             # "ACTIVE" means a public contribution within this many days
 
 
@@ -38,7 +42,7 @@ def fetch():
         if len(batch) < 100:
             break
     repos = [r for r in repos if not r["private"]]
-    own = sorted((r for r in repos if not r["fork"] and r["name"] != USER), key=lambda r: r["pushed_at"], reverse=True)
+    own = sorted((r for r in repos if not r["fork"] and r["name"] in SHOWN), key=lambda r: r["pushed_at"], reverse=True)
     commits = []
     for r in own[:4]:
         for c in call(f"repos/{USER}/{r['name']}/commits?per_page=5"):
@@ -62,6 +66,7 @@ def check(d):
     assert d["public_repos"] > 0 and len(d["days"]) >= 360, "incomplete data"
     assert sum(d["days"].values()) == d["total"], "calendar does not add up to its own total"
     assert d["commits"], "no commits returned"
+    assert {c["repo"] for c in d["commits"]} | {d["latest"]["repo"]} <= SHOWN, "a repository outside SHOWN"
 
 
 def nice(iso):

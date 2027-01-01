@@ -22,11 +22,6 @@
    "message": "Add demo web UI and README"
   },
   {
-   "repo": "sakshi-call-auditor",
-   "date": "2026-12-14T09:09:22Z",
-   "message": "Plan the 14-day MVP and revise v0 acceptance criteria"
-  },
-  {
    "repo": "LLM-Semantic_Cache",
    "date": "2026-12-14T20:30:19Z",
    "message": "Render Markdown answers safely in the UI"
