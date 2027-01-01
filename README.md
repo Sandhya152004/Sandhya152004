@@ -12,7 +12,7 @@ I build LLM applications, machine-learning pipelines and the backends that put t
   <img src="assets/building.svg" width="840" alt="Currently building">
 </picture></h3>
 
-<p>
+<p align="center">
 <a href="https://github.com/Sandhya152004/sakshi-call-auditor"><picture>
   <source media="(max-width: 600px)" srcset="assets/cards/call-auditor.svg">
   <img src="assets/cards/call-auditor-wide.svg" width="840" alt="AI Call Auditor, version 0 in development. Checks loan-recovery calls against RBI guidelines. Speech to text and the calling-hours check are built. Rule search, LLM check and report are planned.">
@@ -31,7 +31,7 @@ I build LLM applications, machine-learning pipelines and the backends that put t
   <img src="assets/featured.svg" width="840" alt="Featured projects. Six systems, each with its evidence.">
 </picture></h3>
 
-<p>
+<p align="center">
 <a href="https://github.com/Sandhya152004/manufacturing-demand-forecasting"><img src="assets/cards/forecasting.svg" width="417" alt="Spare-Part Forecasting. 38.75% lower MAE than the naive baseline, on synthetic data."></a>
 <a href="https://github.com/Sandhya152004/LLM-Semantic_Cache"><img src="assets/cards/semantic-cache.svg" width="417" alt="LLM Semantic Cache. 10 of 10 exact repeats and 9 of 10 paraphrases served from cache, 0 false hits in 10 lookalikes."></a>
 <a href="https://github.com/Sandhya152004/task-agent-api"><img src="assets/cards/task-agent.svg" width="417" alt="Task Agent API. A tool-calling agent with 21 tools inside a sandbox."></a>
