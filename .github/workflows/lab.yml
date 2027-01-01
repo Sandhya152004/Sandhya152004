@@ -1,0 +1,41 @@
+# Redraws the live panels once a day and stores them on the "live" branch.
+# That branch always holds one commit, so main never collects automated commits.
+name: Refresh live panels
+
+on:
+  schedule:
+    - cron: "17 1 * * *"   # daily, 06:47 in Kolkata
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/lab.yml"]
+
+permissions:
+  contents: write          # needed only to update the "live" branch
+
+concurrency:
+  group: live-panels
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test the drawing code
+        run: python3 -m unittest discover -s tests
+      - name: Fetch public data and draw
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/build_live.py "$RUNNER_TEMP/live"
+      - name: Publish to the live branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan live
+          git rm -rfq .
+          cp "$RUNNER_TEMP"/live/*.svg .
+          git add ./*.svg
+          git commit -qm "Live panels, $(date -u +%F)"
+          git push --force origin live
