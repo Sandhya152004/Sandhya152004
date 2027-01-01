@@ -16,16 +16,18 @@ NODES = {  # id: (label, x, y, colour, label side), in a 400 x 330 field
     "cache": ("semantic cache", 70, 84, CYAN, "t"),
     "hospital": ("hospital system", 318, 92, PINK, "b"),
     "campushire": ("campushire", 300, 20, PINK, "t"),
-    "yolo": ("object detection", 148, 150, LAV, "r"),
+    "sakshi": ("sakshi", 148, 150, CYAN, "r"),
     "mcq": ("mcq solver", 52, 212, LAV, "b"),
     "music": ("music genre", 196, 238, LAV, "b"),
     "forecast": ("demand forecast", 318, 186, LAV, "t"),
     "purchase": ("purchase value", 312, 284, LAV, "b"),
+    "yolo": ("object detection", 84, 298, LAV, "b"),
 }
 EDGES = [  # (a, b, shared technology)
-    ("cache", "agent", "embeddings"), ("agent", "yolo", "NumPy"), ("yolo", "mcq", "NumPy"),
+    ("cache", "agent", "embeddings"), ("cache", "sakshi", "LLM APIs"), ("agent", "sakshi", "LLM APIs"),
     ("agent", "campushire", "Docker"), ("agent", "hospital", "SQLite"), ("campushire", "hospital", "Flask"),
-    ("yolo", "music", "NumPy"), ("mcq", "music", "PyTorch"),
+    ("sakshi", "mcq", "Transformers"), ("sakshi", "music", "Transformers"), ("mcq", "music", "PyTorch"),
+    ("yolo", "music", "NumPy"), ("yolo", "mcq", "NumPy"),
     ("forecast", "purchase", "XGBoost"), ("music", "purchase", "pandas"), ("music", "forecast", "scikit-learn"),
 ]
 
@@ -60,7 +62,7 @@ def dust(s, w, h, n, seed=4):
 
 
 HERO_ALT = ("Sandhya Gupta. Software Engineer, AI/ML Engineer, Product Builder. Building intelligent systems that solve "
-            "problems beyond the notebook. Behind the name, a network of nine personal projects joined by the technologies they share.")
+            "problems beyond the notebook. Behind the name, a network of ten personal projects joined by the technologies they share.")
 
 
 def glow(s, cx, cy, r):
@@ -107,7 +109,7 @@ def hero():
 
 # ── Section plates ──────────────────────────────────────────────────────────────────────
 PLATES = {
-    "building": ("Currently building", "Personal projects, before their first public commit."),
+    "building": ("Currently building", "One in the open, two before their first public commit."),
     "featured": ("Featured projects", "Six systems, each with its evidence."),
 }
 
@@ -143,6 +145,29 @@ def card(key, title, desc, tech, status, colour, art, foot="", alt=""):
     if foot:
         s.text(W - 24, H - 20, foot, size=12.5, fill=TEXT, anchor="end")
     s.save(OUT / "cards" / f"{key}.svg")
+
+
+def chain(s, items, y=84, h=38):
+    """Row of steps. Solid = built, dashed = planned."""
+    n, gap = len(items), 14
+    w = (W - 48 - gap * (n - 1)) / n
+    for i, (lines, built) in enumerate(items):
+        x = 24 + i * (w + gap)
+        s.box(round(x, 1), y - h / 2, round(w, 1), h, CYAN if built else DIM, BG, 5, "" if built else "4 4")
+        for j, t in enumerate(lines):
+            s.text(x + w / 2, y + 4 + (j - (len(lines) - 1) / 2) * 14, t, size=11.5, fill=TEXT if built else LAV, anchor="middle")
+        if i:
+            s.line(x - gap, y, x, y, CYAN if built else DIM, 1, "" if built else 'stroke-dasharray="3 3"')
+
+
+def art_sakshi(s):
+    rnd = random.Random(11)
+    for i in range(61):
+        a = 4 + 17 * abs(math.sin(i * .33)) * rnd.uniform(.35, 1)
+        x = 27 + i * 6
+        s.line(x, 46 - a, x, 46 + a, PINK if 33 <= i <= 39 else DIM, 2, 'stroke-linecap="round"')
+    chain(s, [(["speech", "to text"], 1), (["hours", "check"], 1), (["rule", "search"], 0), (["LLM", "check"], 0), (["report"], 0)], 104, 42)
+    s.text(W / 2, 150, "solid: built    dashed: planned", size=11.5, fill=LAV, anchor="middle")
 
 
 def art_dash(s):
@@ -261,8 +286,29 @@ def art_music(s):
     s.text(334, 94, "10 genres", size=12, fill=LAV, anchor="middle")
 
 
+def auditor_wide():
+    """The one project in active development gets the full width on larger screens."""
+    desc = "Sakshi, built to check loan-recovery calls against RBI guidelines and quote its evidence for every finding."
+    s = Svg(840, 212, f"AI Call Auditor. {desc} Version 0 in development.")
+    s.raw(f'<path d="M1 15a14 14 0 0 1 14-14H{W}V211H15a14 14 0 0 1-14-14z" fill="{PANEL}"/>')
+    s.line(W, 1, W, 211)
+    s.raw('<g transform="translate(0 22)">')
+    art_sakshi(s)
+    s.raw("</g>")
+    s.text(W + 28, 56, "AI Call Auditor", "serif", 30)
+    s.para(W + 28, 86, desc, 370)
+    s.text(W + 28, 156, "Speech processing, RAG, LLMs, evaluation", size=12, fill=LAV)
+    s.dot(W + 32, 184, 3.5, CYAN)
+    s.text(W + 44, 188, "v0 in development", size=12.5, fill=CYAN)
+    s.text(812, 188, "Open repository", size=12.5, anchor="end")
+    s.save(OUT / "cards" / "call-auditor-wide.svg")
+
+
 def cards():
     paper = "No public code yet"
+    card("call-auditor", "AI Call Auditor", "Sakshi, built to check loan-recovery calls against RBI guidelines and quote its evidence.",
+         "Speech processing, RAG, LLMs, evaluation", "v0 in development", CYAN, art_sakshi, "Open repository")
+    auditor_wide()
     card("personal-dashboard", "Personal Dashboard", "A planned full-stack workspace that puts a working day in one place.",
          "Full stack, app architecture, productivity", paper, LAV, art_dash)
     card("home-designer", "AI Home Designer", "Planned design recommendations that understand the room, shown in 3D.",
@@ -289,7 +335,7 @@ TRACKS = [
     ("Vector databases", "What does recall cost in milliseconds?"),
     ("Inference cost", "When is the smaller model good enough?"),
     ("Prompt engineering", "Does the change survive a fixed test set?"),
-    ("Speech to text", "What breaks when the audio is noisy?"),
+    ("Speech to text", "What breaks on code-mixed speech?"),
     ("API latency", "Where do the slow requests spend time?"),
     ("AI reliability", "When should a system refuse to answer?"),
 ]
@@ -360,7 +406,7 @@ def creed():
 
 
 # ── Ask ─────────────────────────────────────────────────────────────────────────────────
-ASKS = ["Explain the architecture of the semantic cache.", "Why did you choose a particular model?",
+ASKS = ["Explain the architecture of the AI Call Auditor.", "Why did you choose a particular model?",
         "How do you evaluate LLM performance?", "What engineering challenges did you encounter?"]
 
 

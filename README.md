@@ -3,7 +3,7 @@
   <img src="assets/hero.svg" width="840" alt="Sandhya Gupta. Software Engineer, AI/ML Engineer, Product Builder. Building intelligent systems that solve problems beyond the notebook.">
 </picture></h3>
 
-I build LLM applications, machine-learning pipelines and the backends that put them to work. I am studying Data Science and Applications at IIT Madras. Everything shown here is my own personal work.
+I build LLM applications, machine-learning pipelines and the backends that put them to work. I am studying Data Science and Applications at IIT Madras. Every project shown here is my own personal work.
 
 [Portfolio](https://sandhya-portfolio.llm-cache.workers.dev) · [LinkedIn](https://www.linkedin.com/in/sandhya-gupta-a4aa00303) · [Email](mailto:sandhya.gupta.work@gmail.com)
 
@@ -13,6 +13,10 @@ I build LLM applications, machine-learning pipelines and the backends that put t
 </picture></h3>
 
 <p>
+<a href="https://github.com/Sandhya152004/sakshi-call-auditor"><picture>
+  <source media="(max-width: 600px)" srcset="assets/cards/call-auditor.svg">
+  <img src="assets/cards/call-auditor-wide.svg" width="840" alt="AI Call Auditor, version 0 in development. Checks loan-recovery calls against RBI guidelines. Speech to text and the calling-hours check are built. Rule search, LLM check and report are planned.">
+</picture></a>
 <img src="assets/cards/personal-dashboard.svg" width="417" alt="Personal Dashboard. A planned full-stack workspace. No public code yet.">
 <img src="assets/cards/home-designer.svg" width="417" alt="AI Home Designer. Planned design recommendations in 3D. No public code yet.">
 </p>

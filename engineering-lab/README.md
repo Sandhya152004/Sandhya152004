@@ -13,14 +13,15 @@ No experiment has been completed here yet. This page lists the open questions, a
 | Vector database comparisons | What does recall cost in milliseconds? | Open |
 | Model inference cost | When is the smaller model good enough? | Open |
 | Prompt engineering | Does the change survive a fixed test set? | Open |
-| Speech-to-text evaluation | What breaks when the audio is noisy? | Open |
+| Speech-to-text evaluation | What breaks on code-mixed speech? | Open |
 | API latency benchmarking | Where do the slow requests spend time? | Open |
 | AI reliability and hallucination testing | When should a system refuse to answer? | Open |
 
-## An earlier measurement
+## Earlier measurements in project repositories
 
-This was made inside a project, not as a lab experiment, but it is where one of the tracks starts.
+These were made inside projects, not as lab experiments, but they are where two of the tracks start.
 
+- **Speech to text:** [exploratory Whisper baselines](https://github.com/Sandhya152004/sakshi-call-auditor/blob/main/docs/eval_report.md) on Bengali-English speech, with a diagnosis of why the error rates were so high.
 - **AI reliability:** [the semantic cache evaluation](https://github.com/Sandhya152004/LLM-Semantic_Cache/tree/main/my-cache/eval), which tests lookalike questions that must not share an answer.
 
 ## Adding an experiment

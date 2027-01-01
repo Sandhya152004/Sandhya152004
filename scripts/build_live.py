@@ -19,6 +19,7 @@ from svgkit import CYAN, DIM, LAV, LINE, PANEL, PINK, Svg, fit, width
 USER = "Sandhya152004"
 FOCUS = "AI/ML engineering"  # the one hand-written value: edit it when the focus changes
 SHOWN = {  # only these personal, public repositories may be named on the dashboard
+    "sakshi-call-auditor",
     "LLM-Semantic_Cache", "task-agent-api", "CampusHire", "manufacturing-demand-forecasting", "Smart-MCQ-Solver-App",
     "Music-Genre-Classificattion", "customer-purchase-prediction", "opencv-yolo-object-detection", "Hospital-management-system",
 }
